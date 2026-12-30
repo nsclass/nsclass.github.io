@@ -15,6 +15,7 @@ categories:
 permalink: "2026/12/27/cpp-who-needs-parameter-packs-ruslan-arutyunyan"
 ---
 
+{% raw %}
 [Lightning Talk: Who Needs Parameter Packs? - Ruslan Arutyunyan - C++Now 2026](https://www.youtube.com/watch?v=EKmOt7j9T-Q) (no slides; live-coded on Compiler Explorer)
 
 Sometimes you want a constructor with *exactly N* parameters of *one fixed type*, so callers can write bare braced lists like `{1, 2}`. A parameter pack can't give you that, and the usual fix is an `index_sequence` trick. In a six-minute lightning talk, Ruslan writes the constructor as a loop instead, using **token-sequence injection**, a proposed reflection feature that comes after C++26.
@@ -194,3 +195,4 @@ C++26 reflection (P2996) can inspect a class and define an aggregate's members, 
 - Packs are for "any number of any types". For "exactly N of type X", the pack in Case 3 is only there as a counter.
 - `template <std::size_t, class T> using always = T;` is the shortest way to do that today.
 - Token injection lets you write generated declarations the way you'd write them by hand, inside a `for` loop. It needs a post-C++26 proposal; today it runs only in Barry Revzin's Clang fork (on Compiler Explorer).
+{% endraw %}
